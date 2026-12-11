@@ -47,7 +47,7 @@
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.4.2",
     "jest-extended": "^4.0.2",
-    "react-test-renderer": "^17.0.1",
+    "react-test-renderer": "^19.3.1",
     "resolve-url-loader": "^5.0.0",
     "sass": "^1.108.2",
     "sass-loader": "^13.3.2",
