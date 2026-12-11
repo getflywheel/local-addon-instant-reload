@@ -1,0 +1,35 @@
+version: 2.1
+
+# Automated test gate for the built add-on.
+#
+# Runs on every PR (including Dependabot) so dependency bumps can be gated on
+# the add-on still installing, building, loading compiled lib/ bundles, wiring
+# hooks/IPC, and running a live browser-sync/ws/engine.io/watcher lifecycle.
+jobs:
+  test:
+    docker:
+      - image: cimg/node:22.17
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - v1-deps-{{ checksum "yarn.lock" }}
+            - v1-deps-
+      - run:
+          name: Install dependencies
+          command: yarn install --frozen-lockfile
+      - save_cache:
+          key: v1-deps-{{ checksum "yarn.lock" }}
+          paths:
+            - node_modules
+      - run:
+          name: Build add-on
+          command: yarn build
+      - run:
+          name: Run tests
+          command: yarn test --ci
+
+workflows:
+  test:
+    jobs:
+      - test
