@@ -5,10 +5,13 @@ module.exports = {
 		'src',
 	],
 	moduleNameMapper: {
-		'^@getflywheel/local/renderer': '<rootDir>/__mocks__/localRenderer.ts',
-		'\.(css|sass|scss)$': 'identity-obj-proxy',
+		'^@getflywheel/local/renderer$': '<rootDir>/__mocks__/mockLocalRenderer.js',
+		'\\.(css|sass|scss)$': 'identity-obj-proxy',
 	},
 	preset: 'ts-jest',
-	setupFilesAfterEnv: ['jest-extended'],
+	setupFilesAfterEnv: ['jest-extended/all'],
 	testEnvironment: 'jsdom',
+	transform: {
+		'^.+\\.tsx?$': ['ts-jest', { diagnostics: false }],
+	},
 };
