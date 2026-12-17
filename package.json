@@ -50,7 +50,7 @@
     "react-test-renderer": "^17.0.1",
     "resolve-url-loader": "^5.0.0",
     "sass": "^1.109.0",
-    "sass-loader": "^13.3.2",
+    "sass-loader": "^17.1.1",
     "style-loader": "^3.3.3",
     "ts-jest": "^29.4.15",
     "ts-loader": "^9.6.2",
